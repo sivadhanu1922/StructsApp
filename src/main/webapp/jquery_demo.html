@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery DOM Manipulation</title>
+
+    <!-- Load jQuery from CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f5f5f5; }
+        .box {
+            background: white; padding: 25px; border-radius: 8px;
+            max-width: 500px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 { color: #333; }
+        button {
+            margin: 5px; padding: 8px 16px;
+            border: none; border-radius: 4px;
+            background: #10b981; color: white; cursor: pointer;
+        }
+        button:hover { background: #059669; }
+        #jqBox {
+            margin-top: 20px; padding: 15px;
+            border: 2px solid #10b981; border-radius: 6px;
+            font-size: 18px; text-align: center;
+        }
+        #jqList { margin-top: 15px; }
+        input[type="text"] {
+            padding: 8px; width: 220px;
+            border: 1px solid #ccc; border-radius: 4px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>jQuery DOM Manipulation</h2>
+
+    <button id="btnText">Change Text</button>
+    <button id="btnHide">Hide Element</button>
+    <button id="btnShow">Show Element</button>
+    <button id="btnColor">Change Color</button>
+    <button id="btnRemove">Remove Last Item</button>
+
+    <br><br>
+    <input type="text" id="newItem" placeholder="Type a list item..." />
+    <button id="btnAdd">Add Item</button>
+
+    <div id="jqBox">Hello! I am controlled by jQuery.</div>
+    <ul id="jqList"></ul>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        // 1. Change text using jQuery .text()
+        $("#btnText").click(function () {
+            $("#jqBox").text("Text changed using jQuery!");
+        });
+
+        // 2. Hide element using jQuery .hide()
+        $("#btnHide").click(function () {
+            $("#jqBox").hide(400);
+        });
+
+        // 3. Show element using jQuery .show()
+        $("#btnShow").click(function () {
+            $("#jqBox").show(400);
+        });
+
+        // 4. Change CSS using jQuery .css()
+        var colors = ["#fef9c3", "#dbeafe", "#dcfce7", "#ffe4e6"];
+        var i = 0;
+        $("#btnColor").click(function () {
+            $("#jqBox").css("background-color", colors[i % colors.length]);
+            i++;
+        });
+
+        // 5. Add list item from input using jQuery .append()
+        $("#btnAdd").click(function () {
+            var text = $("#newItem").val().trim();
+            if (text !== "") {
+                $("#jqList").append("<li>" + text + "</li>");
+                $("#newItem").val("");
+            }
+        });
+
+        // 6. Remove last item using jQuery .last().remove()
+        $("#btnRemove").click(function () {
+            $("#jqList li").last().remove();
+        });
+
+    });
+</script>
+</body>
+</html>

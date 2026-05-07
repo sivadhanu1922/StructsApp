@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS DOM Manipulation</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f5f5f5; }
+        .box {
+            background: white; padding: 25px; border-radius: 8px;
+            max-width: 500px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 { color: #333; }
+        button {
+            margin: 5px; padding: 8px 16px;
+            border: none; border-radius: 4px;
+            background: #3b82f6; color: white; cursor: pointer;
+        }
+        button:hover { background: #2563eb; }
+        #demoBox {
+            margin-top: 20px; padding: 15px;
+            border: 2px solid #3b82f6; border-radius: 6px;
+            font-size: 18px; text-align: center;
+            transition: all 0.3s;
+        }
+        #listBox { margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>JavaScript DOM Manipulation</h2>
+
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="changeColor()">Change Color</button>
+    <button onclick="toggleVisibility()">Show/Hide</button>
+    <button onclick="addItem()">Add List Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+
+    <div id="demoBox">Hello! I am a DOM element.</div>
+
+    <ul id="listBox"></ul>
+</div>
+
+<script>
+
+    function changeText() {
+        document.getElementById("demoBox").innerText = "Text changed by JavaScript!";
+    }
+    function changeColor() {
+        var colors = ["#fef9c3", "#dcfce7", "#ffe4e6", "#dbeafe"];
+        var random = colors[Math.floor(Math.random() * colors.length)];
+        document.getElementById("demoBox").style.backgroundColor = random;
+    }
+
+    function toggleVisibility() {
+        var box = document.getElementById("demoBox");
+        box.style.display = (box.style.display === "none") ? "block" : "none";
+    }
+
+    function addItem() {
+        var ul = document.getElementById("listBox");
+        var li = document.createElement("li");
+        li.innerText = "Item " + (ul.children.length + 1);
+        ul.appendChild(li);
+    }
+
+    function removeItem() {
+        var ul = document.getElementById("listBox");
+        if (ul.children.length > 0) {
+            ul.removeChild(ul.lastChild);
+        }
+    }
+</script>
+</body>
+</html>
